@@ -1,0 +1,329 @@
+:root {
+    /* Light Theme (Default) */
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --background-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    --surface-color: #ffffff;
+    --panel-bg: #f9f9f9;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --border-color: #dfe6e9;
+    --input-bg: #ffffff;
+    --success-color: #00b894;
+    --danger-color: #ff7675;
+    --warning-color: #fdcb6e;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+    --primary-color: #a29bfe;
+    /* Lighter purple for dark mode */
+    --secondary-color: #6c5ce7;
+    --background-gradient: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+    --surface-color: #1e272e;
+    --panel-bg: #2d3436;
+    --text-primary: #dfe6e9;
+    --text-secondary: #b2bec3;
+    --border-color: #636e72;
+    --input-bg: #2d3436;
+    /* Match panel bg for inputs */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+.main-container {
+    background: var(--surface-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Panel Layout */
+.panel {
+    padding: 40px;
+}
+
+/* Form Panel (Left) */
+.form-panel {
+    flex: 1;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.brand-icon {
+    font-size: 2rem;
+    margin-right: 10px;
+}
+
+.brand h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: -5px;
+    margin-bottom: 2rem;
+}
+
+/* Form Styling */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: var(--input-bg);
+    color: var(--text-primary);
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+    outline: none;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background: #5649c0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+/* List Panel (Right) */
+.list-panel {
+    flex: 1.5;
+    background: var(--surface-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.list-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.search-wrapper {
+    position: relative;
+    max-width: 200px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+#searchInput {
+    padding: 8px 8px 8px 30px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    background: var(--panel-bg);
+    border: none;
+    color: var(--text-primary);
+}
+
+#searchInput:focus {
+    background: var(--input-bg);
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+/* Contact List */
+.contact-list {
+    list-style: none;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    /* Scrollbar space */
+}
+
+/* Custom Scrollbar */
+.contact-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.contact-list::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 3px;
+}
+
+.contact-item {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.contact-item:hover {
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 2px;
+}
+
+.contact-detail i {
+    margin-right: 6px;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: white;
+    font-size: 1rem;
+}
+
+.btn-edit {
+    background: var(--warning-color);
+    color: #fff;
+    /* Ensure icon is visible */
+}
+
+.btn-edit:hover {
+    background: #e1b12c;
+}
+
+.btn-delete {
+    background: var(--danger-color);
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background: #d63031;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .form-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .list-panel {
+        padding-top: 20px;
+    }
+}

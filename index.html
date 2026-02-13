@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-background"></div>
+    <div class="main-container">
+
+        <!-- Left Panel: Form -->
+        <section class="panel form-panel">
+            <header>
+                <div class="brand">
+                    <div style="display: flex; align-items: center;">
+                        <i class="ri-contacts-book-2-fill brand-icon"></i>
+                        <h1>ContactManager</h1>
+                    </div>
+                    <button id="themeToggle" class="btn-icon"
+                        style="background: transparent; color: var(--text-primary); margin-left: auto;">
+                        <i class="ri-moon-line"></i>
+                    </button>
+                </div>
+                <p>New Entry</p>
+            </header>
+
+            <form id="contactForm">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="ri-user-line input-icon"></i>
+                        <input type="text" id="name" placeholder="Ex. Dakshat Jain" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="ri-mail-line input-icon"></i>
+                        <input type="email" id="email" placeholder="Ex. jain@example.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="ri-phone-line input-icon"></i>
+                        <input type="number" id="phone" placeholder="Ex. 1234567890" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="addBtn">
+                    <i class="ri-add-line"></i> Add Contact
+                </button>
+            </form>
+        </section>
+
+        <!-- Right Panel: List -->
+        <section class="panel list-panel">
+            <div class="list-header">
+                <h2>My Contacts</h2>
+                <div class="search-wrapper">
+                    <i class="ri-search-line search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search...">
+                </div>
+            </div>
+
+            <ul id="contactList" class="contact-list">
+                <!-- Contacts will be added here dynamically via JS -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
